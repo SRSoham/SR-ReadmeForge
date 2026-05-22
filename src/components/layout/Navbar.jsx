@@ -34,7 +34,17 @@ export default function Navbar() {
 
   return (
     <nav className={`site-nav${isScrolled ? ' is-scrolled' : ''}`}>
-      <Link to="/" className="logo" onClick={() => setMenuOpen(false)}>
+      <Link
+        to="/"
+        className="logo"
+        onClick={() => {
+          setMenuOpen(false);
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+          });
+        }}
+      >
         <Logo size={36} />
         <span className="logo-name">README<span>Forge</span></span>
       </Link>
@@ -43,7 +53,13 @@ export default function Navbar() {
         <Link
           to="/"
           className={linkClassName(isActiveRoute('/', true))}
-          onClick={() => setMenuOpen(false)}
+          onClick={() => {
+            setMenuOpen(false);
+            window.scrollTo({
+              top: 0,
+              behavior: 'smooth',
+            });
+          }}
         >
           Home
         </Link>
